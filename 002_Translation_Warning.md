@@ -1,4 +1,4 @@
-### quastion
+### question
 以下のワーニングが出たが原因と結果にどう影響するか分からない
 [1] 18:41:59 Translation WarningAssuming fixed start value for the following 1 variables:         x:VARIABLE(start = 0.0 unit = "m" )  "position" type: Real 
 
