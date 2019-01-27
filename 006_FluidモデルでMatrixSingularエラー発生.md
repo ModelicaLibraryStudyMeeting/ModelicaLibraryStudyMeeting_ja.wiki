@@ -1,1 +1,7 @@
-Tomonobuさんから資料提供があれば詳細を記述します
+	質量遅れの再現を試みようと、MSL、FluidのClosedVolumeコンポーネントをタービン下流に１つ入れて計算を回したところ、コンパイルまでは成功するが、計算を開始すると"Matrix singlar"が手続けて1秒も計算結果を得られずにFailする。
+	インプット（燃料流量）変化は計算開始後10sのタイミングで与えており、ClosedVolumeの効果が発現するのは10s以降。計算がFailして結果が得られない事象は0sで既に起きているので、設定値が変で物理的に解が無い問題を解こうとしてしまっている可能性は小さい。もしControlVolumeが解無し問題を生じさせているなら、過渡応答が始まる10s以降のタイミングで計算がFailする筈。
+	
+	モデル（ExampleのEngine内に保存）
+		●TurboJet001_005：ClosedVolumeを入れる前の無事に過渡計算が回るモデル。過渡応答を生むコンポーネントはシャフトのInertiaのみ。
+		●TurboJet001_006：_005のタービン下流にClosedVolumeを挿入したモデル。インプット（燃料流量）含め、他に_005との差異は無い。
+https://github.com/ModelicaLibraryStudyMeeting/ReleaseCustomLib_Zplusplus/tree/master/PropulsionSystem_20190119
